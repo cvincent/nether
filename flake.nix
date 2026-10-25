@@ -63,10 +63,6 @@
               inherit pkgInputs;
             };
 
-            packages.ical2jcal =
-              pkgInputs.nixpkgs-python-icalendar.python3Packages.callPackage ./packages/ical2jcal.nix
-                { };
-
             # TODO: Iterate over the packages directory
             packages.maildir-rank-addr = pkgs.callPackage ./packages/maildir-rank-addr.nix { };
             packages.mime-email = pkgs.callPackage ./packages/mime-email.nix { };
@@ -148,6 +144,7 @@
                         # causes infinite recursion
                         inputs.xremap-flake.homeManagerModules.default
                         inputs.ha-notifier.homeManagerModules.default
+                        inputs.vdir-calendar-notifier.homeModules.default
 
                         helpers.homeModule
                       ];
@@ -172,6 +169,8 @@
     nixpkgs.url = "nixpkgs/nixos-25.11";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.4.1";
+
+    vdir-calendar-notifier.url = "git+https://tangled.org/machinesareforpeople.com/vdir-calendar-notifier";
 
     # Private repo with private flake inputs
     # TODO: Set this in an option one time so anywhere can access it via config
@@ -216,17 +215,20 @@
     # Upgrade Discord independently
     nixpkgs-discord.url = "nixpkgs/nixos-unstable";
 
+    # Upgrade Jujutsu independently
+    nixpkgs-jujutsu.url = "nixpkgs/nixpkgs-unstable";
+
     # Later build of jj-fzf that actually works (0.37.0)
     nixpkgs-jj-fzf.url = "nixpkgs/nixos-unstable";
 
-    # Upgrade Jujutsu independently
-    nixpkgs-jujutsu.url = "nixpkgs/nixpkgs-unstable";
+    # Package changed for khal 0.14.0 which I forked from
+    nixpkgs-khal.url = "github:nixos/nixpkgs/7d0d42afb8ddbbc60e00294b5baed2ea0de0ca84";
 
     # Emergency patch for Nix for various CVEs
     nixpkgs-nix.url = "github:NixOS/nixpkgs?ref=pull/573623/head";
 
-    # Newer Python icalendar module for ical2jcal
-    nixpkgs-python-icalendar.url = "github:NixOS/nixpkgs?ref=pull/493912/merge";
+    # Newer pimsync
+    nixpkgs-pimsync.url = "nixpkgs/nixos-unstable";
 
     # Upgrade Qutebrowser independently
     nixpkgs-qutebrowser.url = "nixpkgs/nixos-unstable";
