@@ -35,6 +35,8 @@
           extraConfig = lib.attrsets.recursiveUpdate {
             init.defaultBranch = "main";
           } inputs.private-nethers.git.extraConfig;
+
+          lfs.enable = true;
         };
       };
     };
