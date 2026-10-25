@@ -114,6 +114,12 @@ mkSoftware name (
             };
 
             aliases = {
+              pb = [
+                "git"
+                "push"
+                "--bookmark"
+              ];
+
               tug = [
                 "bookmark"
                 "move"
