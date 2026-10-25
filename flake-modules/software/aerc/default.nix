@@ -442,6 +442,7 @@ mkSoftware name (
               T = ":toggle-threads<enter>";
 
               u = ":read -t<enter>j";
+              "<a-u>" = ":read -t<enter>";
               A = ":read<enter>:remark<enter>:archive flat<enter>";
               M = ":menu -dt 'Move to folder' :move<enter>";
 
