@@ -166,7 +166,7 @@
   },
 
   "custom/mail": {
-    "format": " {text}",
+    "format": " {text}",
     "return-type": "json",
     "escape": true,
     "interval": 2

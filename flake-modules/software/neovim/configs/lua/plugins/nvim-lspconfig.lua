@@ -56,36 +56,18 @@ return {
 
     lspconfig.nil_ls.setup({})
 
-    lspconfig.elixirls.setup({
-      cmd = { "elixir-ls" },
-      settings = {
-        dialyzerEnabled = true,
-        incrementalDialyzer = true,
-        suggestSpecs = true,
-        signatureAfterComplete = true,
-        enableTestLenses = true
-      },
-      on_attach = function(client)
-        -- client.server_capabilities.definitionProvider = false
-        client.server_capabilities.referencesProvider = false
-      end
-    })
 
-    lspconfig.nextls.setup({
-      cmd = { "nextls", "--stdio" },
-      init_options = {
-        extensions = {
-          credo = { enable = true }
-        },
-        experimental = {
-          completions = { enable = true }
-        }
-      },
-      on_attach = function(client)
-        client.server_capabilities.definitionProvider = false
-        -- client.server_capabilities.referencesProvider = false
-      end
-    })
+    require("lspconfig").lexical.setup {
+      cmd = { "expert", "--stdio" },
+      root_dir = function(fname)
+        return require("lspconfig")
+            .util
+            .root_pattern("mix.exs", ".git")(fname) or
+            vim.loop.cwd()
+      end,
+      filetypes = { "elixir", "eelixir", "heex" },
+      settings = {}
+    }
 
     lspconfig.ruby_lsp.setup({
       init_options = {
@@ -103,10 +85,10 @@ return {
       virtual_lines = false,
       signs = {
         text = {
-          [vim.diagnostic.severity.ERROR] = "",
-          [vim.diagnostic.severity.WARN] = "",
-          [vim.diagnostic.severity.INFO] = "",
-          [vim.diagnostic.severity.HINT] = "󱜹",
+          [vim.diagnostic.severity.ERROR] = DiagnosticsIcons.error,
+          [vim.diagnostic.severity.WARN] = DiagnosticsIcons.warn,
+          [vim.diagnostic.severity.INFO] = DiagnosticsIcons.info,
+          [vim.diagnostic.severity.HINT] = DiagnosticsIcons.hint,
         },
       },
     }

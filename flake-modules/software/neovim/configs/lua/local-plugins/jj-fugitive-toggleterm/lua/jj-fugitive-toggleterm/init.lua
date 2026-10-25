@@ -131,12 +131,23 @@ function M.fugitive_status_window_loaded()
       end,
     })
   end, { buffer = true })
+
+  vim.api.nvim_exec_autocmds("User", {
+    pattern = "JJFugitiveToggletermFugitiveStatusLoaded",
+    data = {
+      picker = picker,
+      run = run,
+      jj_cmd = jj_cmd,
+      jj_cmd_toolless = jj_cmd_toolless,
+      other_cmd = other_cmd,
+    },
+  })
 end
 
 local rebase_picker = function(change_id)
   local header = vim.system({
     "jj", "log", "-r", change_id, "-GT",
-    '"Rebasing " ++ format_short_change_id_with_change_offset(self) ++ " " ++ self.description()'
+    '"Rebasing " ++ format_short_change_id_with_change_offset(self) ++ " " ++ self.description().first_line()'
   }):wait().stdout
 
   picker({
@@ -164,7 +175,7 @@ end
 local squash_picker = function(change_id)
   local header = vim.system({
     "jj", "log", "-r", change_id, "-GT",
-    '"Squashing " ++ format_short_change_id_with_change_offset(self) ++ " " ++ self.description()'
+    '"Squashing " ++ format_short_change_id_with_change_offset(self) ++ " " ++ self.description().first_line()'
   }):wait().stdout
 
   picker({
@@ -174,7 +185,7 @@ local squash_picker = function(change_id)
       local cmd = "-f " .. change_id .. " "
 
       if squash_key == "" or squash_key == "enter" then
-        run(jj_cmd_toolless("squash", cmd .. "-t " .. squash_to))
+        run(jj_cmd_toolless("squash", cmd .. "-it " .. squash_to))
       end
     end,
   })
