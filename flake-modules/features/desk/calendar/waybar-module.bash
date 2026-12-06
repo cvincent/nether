@@ -8,6 +8,7 @@ midnight=$(date +"$dtf" -d 'tomorrow 00:00')
 
 today_event_count=$(
   khal list \
+    --format '{title}' \
     --day-format '' \
     --notstarted \
     "$now" "$midnight" | wc -l
